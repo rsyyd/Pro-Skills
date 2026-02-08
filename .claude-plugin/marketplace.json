@@ -1,0 +1,27 @@
+{
+  "name": "pro-skills",
+  "description": "Skill animasi dan video untuk agent coding: pipeline Remotion, motion graphics, video cerita, storyboard, arah seni, aset 3D, suara, naskah, dan QA visual, dengan mode gaya yang menyala otomatis.",
+  "owner": {
+    "name": "rsyyd",
+    "url": "https://github.com/rsyyd"
+  },
+  "plugins": [
+    {
+      "name": "pro-skills",
+      "source": "./plugins/pro-skills",
+      "displayName": "Pro Skills",
+      "description": "Membuat animasi dan video dengan 17 modul referensi terarah: Remotion dan pipeline lain, cerita dan karakter, arah seni, aset 3D, suara dan TTS, naskah dan caption, render, serta QA visual. Caveman, ponytail, humanizer, dan humanizer-indonesia menyala sendiri saat pekerjaannya membutuhkan.",
+      "category": "design",
+      "tags": [
+        "animation",
+        "video",
+        "remotion",
+        "motion-graphics",
+        "storyboard",
+        "tts",
+        "visual-qa",
+        "agents"
+      ]
+    }
+  ]
+}

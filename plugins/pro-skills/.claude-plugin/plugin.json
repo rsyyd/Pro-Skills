@@ -1,0 +1,25 @@
+{
+  "name": "pro-skills",
+  "displayName": "Pro Skills",
+  "version": "1.0.0",
+  "description": "Skill kerja lintas domain: routing konteks plus modul referensi untuk video dan motion, Remotion, aset 3D, tulisan, riset, dan checklist.",
+  "author": {
+    "name": "rsyyd",
+    "url": "https://github.com/rsyyd"
+  },
+  "homepage": "https://github.com/rsyyd/Pro-Skills",
+  "repository": "https://github.com/rsyyd/Pro-Skills",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "video",
+    "remotion",
+    "motion-graphics",
+    "storyboard",
+    "character",
+    "tts",
+    "art-direction",
+    "visual-qa",
+    "workflow"
+  ]
+}

@@ -1,0 +1,47 @@
+name: rilis
+
+# Tag mempublikasikan dirinya sendiri: bangun .skill/.zip lalu lampirkan ke rilis.
+# Arsip "Source code" dibuat otomatis oleh GitHub dan tidak bisa diganti nama;
+# aset bernama inilah yang diunduh orang.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Versi cocok dengan tag
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('plugins/pro-skills/.claude-plugin/plugin.json'))['version'])")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME tidak cocok dengan plugin.json v$v" >&2
+            exit 1
+          fi
+
+      - name: Validasi
+        run: |
+          python3 tests/check_marketplace.py
+          python3 plugins/pro-skills/skills/pro-skills/scripts/validate.py plugins/pro-skills/skills/pro-skills
+
+      - name: Bangun aset
+        run: python3 tools/package.py
+
+      - name: Publikasikan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "Pro Skills ${tag#v}" --notes "Pro Skills ${tag#v}."
+          gh release upload "$tag" dist/* --clobber
