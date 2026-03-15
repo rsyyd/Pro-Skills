@@ -1,5 +1,10 @@
 # Changelog - Pro Skills
 
+## 1.1.0 - 2026-03-15
+
+### Ditambah
+- `05-3d-assets.md`, `09-research.md`, dan `10-character-voice-audio.md`.
+
 ## 1.0.0 - 2026-02-08
 
 ### Ditambah
