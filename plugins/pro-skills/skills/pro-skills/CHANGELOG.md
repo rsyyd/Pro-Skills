@@ -1,5 +1,13 @@
 # Changelog - Pro Skills
 
+## 1.2.0 - 2026-04-26
+
+### Ditambah
+- `03a-remotion-art-direction.md` dan `03b-remotion-cerita.md`.
+- `11-shared-systems.md`, `12-project-management.md`, dan `15-presentasi-pitch.md`.
+- `07-skill-directory.md`, `13-domain-expansion.md`, dan `14-slash-commands.md`.
+- `scripts/validate.py`, `scripts/check-links.py`, dan `scripts/build.sh`.
+
 ## 1.1.0 - 2026-03-15
 
 ### Ditambah
