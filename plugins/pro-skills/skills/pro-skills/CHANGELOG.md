@@ -1,5 +1,14 @@
 # Changelog - Pro Skills
 
+## 2.0.0 - 2026-07-19
+
+### Dihapus
+- `references/01-coding.md` dan `references/02-web-ui-design.md`.
+
+### Berubah
+- `SKILL.md` ditulis ulang khusus animasi: routing hanya untuk video, motion, 3D, tulisan, riset, suara, dan QA.
+- `00-context-routing.md` dipangkas ke sinyal animasi.
+
 ## 1.2.0 - 2026-04-26
 
 ### Ditambah

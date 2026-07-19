@@ -1,10 +1,10 @@
 ---
 name: pro-skills
-description: Panduan kerja dan routing modul referensi untuk tugas lintas domain, yaitu coding dan debugging, website dan UI, video dan animasi (Remotion, motion graphics, video cerita, dialog animasi), aset 3D, penulisan dan humanisasi teks, riset, suara dan audio, presentasi dan pitch, data dan ML, game, otomasi, lokalisasi, serta proyek multi-tahap. Pakai sebagai pelengkap skill spesifik yang terpasang (frontend-design, docx, pptx, xlsx, pdf) untuk keputusan desain, pipeline, dan mutu; baca skill bawaan itu juga bila ada. Gunakan juga untuk permintaan tanpa nama skill, misalnya screenshot UI, repo, 'rapikan', 'biar tidak terasa AI', 'buatkan video ceritanya', 'pilihkan gayanya', 'fix this bug', 'make a landing page', 'make it sound human', 'pitch deck', 'animate this', serta mode /caveman, /ponytail, /humanize, /humanize62. Jangan dipakai untuk pertanyaan faktual singkat, obrolan umum, atau tugas satu langkah yang sudah dicakup penuh skill lain.
+description: "Panduan kerja dan routing modul untuk membuat animasi dan video: pipeline Remotion, motion graphics, video cerita dan serial, storyboard, arah seni, aset 3D, naskah dan dialog, TTS, caption, render, dan QA. Skill ini untuk pekerjaan animasi, bukan coding umum: kode yang ditulis adalah kode animasi (Remotion, three.js, shader, tool pipeline), dan caveman, ponytail, humanize di paket ini melayani animasi itu, bukan tugas coding lepas. Domain pendukung (penulisan, riset, presentasi, manajemen proyek) hanya dibaca bila proyek animasi membutuhkannya. Pakai untuk permintaan seperti 'buatkan video ceritanya', 'animate this', 'pilihkan gayanya', storyboard, adegan dan transisi, dialog bersuara, 'rapikan' subtitle, 'biar tidak terasa AI', serta mode caveman, ponytail, humanize, dan humanize62 yang nyala sendiri saat konteksnya muncul. Jangan dipakai untuk pertanyaan faktual singkat, obrolan umum, atau tugas coding, web, dan UI yang berdiri sendiri."
 compatibility: Modul referensi tidak butuh tool khusus. scripts/ dan vendor/humanizer-62/scripts/ butuh Python 3, dan akses github.com untuk check-links.py.
 metadata:
   author: rsyyd
-  version: "3.2.0"
+  version: "4.0.0"
 ---
 
 # Pro Skills
@@ -16,6 +16,8 @@ Skill ini adalah tabel routing plus basis pengetahuan per domain: sinyal konteks
 Isi skill ditulis dalam bahasa Indonesia. Itu bahasa penulisannya, bukan bahasa keluaran; lihat bagian Bahasa dan gaya.
 
 Semua modul di `references/` adalah referensi kondisional, bukan prosedur universal. Terapkan bagian yang relevan dan sesuaikan atau lewati sisanya, tanpa mengabaikan instruksi eksplisit user, standar domain, keamanan, atau acceptance criteria. Detail yang cepat berubah (API, versi, harga, lisensi) dicek ke sumber resmi sebelum dipakai, dan fitur repo atau tool yang belum terverifikasi tidak boleh diklaim.
+
+Fokus paket ini adalah animasi dan video. Kode yang dikerjakan adalah kode untuk animasi dan pipeline-nya: Remotion, three.js atau WebGL, shader, aset, dan tool render. Tugas coding, web, atau UI yang berdiri sendiri tanpa animasi bukan sasaran skill ini; untuk itu pakai skill coding atau frontend yang terpasang.
 
 ## Memilih konteks dan modul
 
@@ -38,8 +40,6 @@ Sinyal bisa muncul tanpa kata kunci: screenshot antarmuka berarti ada pekerjaan 
 
 | Sinyal | Domain | Baca |
 |---|---|---|
-| Kode, bug, error, stack trace, repo, API, bot, database, skrip, review, refactor | Coding | `references/01-coding.md` |
-| HTML/CSS/JSX/Vue, landing page, dashboard, tampilan, mockup, screenshot UI, design system, eksplorasi gaya website atau pilihan art direction | Web/UI | `references/02-web-ui-design.md` |
 | Video, animasi, motion graphics, caption, editing footage, ffmpeg, sinkron beat | Video/motion | `references/04-motion-video-other.md` bagian 1 untuk memilih pipeline |
 | Project Remotion atau pipeline Remotion yang terpilih; video cerita/serial, karakter, storyboard, continuity, visual direction (daftar gaya ada di `00`) | Video berbasis React dan story animation | `references/03-remotion.md` (teknis dan alur); `03a-remotion-art-direction.md` bila gaya belum ditentukan; `03b-remotion-cerita.md` untuk cerita, serial, dan karakter |
 | Three.js, WebGL, Blender, CAD, `.glb` `.gltf` `.blend` `.stl`, model 3D, shader | 3D | `references/05-3d-assets.md` |
@@ -52,11 +52,11 @@ Sinyal bisa muncul tanpa kata kunci: screenshot antarmuka berarti ada pekerjaan 
 | Proyek multi-tahap, milestone, dependency, handoff, risiko | Project management | `references/12-project-management.md` |
 | Data, ML, game, 2D, otomasi, produk, simulasi, lokalisasi | Domain expansion | `references/13-domain-expansion.md` |
 | Presentasi, slide deck, pitch, data storytelling, handout | Presentasi | `references/15-presentasi-pitch.md` |
-| Caveman, ponytail, humanize, humanize +62 (nama atau slash command), atau minta humanize teks | Skill bawaan | `references/16-skill-bawaan.md` |
+| Caveman, ponytail, humanize, humanize +62 (nama, slash command, atau sinyal konteks: teks animasi, minta ringkas, kode animasi) | Skill bawaan | `references/16-skill-bawaan.md`; nyala otomatis menurut bagian 2 file itu |
 
 Tugas campuran: baca semua file yang relevan, mulai dari domain utama. Contoh: video cerita Remotion dengan karakter anime 2D dan background 3D memuat 04 (pilih pipeline dan pre-production), 03 (story animation dan timeline), 05 (aset 3D), 06 (naskah), dan 10 bila ada TTS. Shared systems (11) dipakai bila proyek memerlukan memori, aset, biaya, lisensi, tool registry, atau recovery. Project management (12) dipakai untuk pekerjaan multi-tahap. Domain expansion (13) hanya dibaca untuk domain yang benar-benar terlibat. Presentasi (15) dipakai bila ada deck, pitch, atau handout. Akhiri pekerjaan profesional dengan QA di `08-checklists.md`.
 
-Detail sinyal tambahan, prosedur pencocokan skill terpasang, dan contoh kasus ada di `references/00-context-routing.md`. Baca file itu bila konteks ambigu, bila ada beberapa skill terpasang yang tumpang tindih, atau bila tugasnya campuran. Jika user belum menentukan gaya website atau video Remotion, gunakan modul domain untuk mengeksplorasi beberapa arah kreatif yang berbeda, membuat preview representatif bila tool memungkinkan, lalu memilih atau merekomendasikan arah berdasarkan tujuan proyek. Jika user meminta AI memutuskan, putuskan sendiri dengan alasan singkat; meminta user memilih lebih dulu justru melawan permintaannya.
+Detail sinyal tambahan, prosedur pencocokan skill terpasang, dan contoh kasus ada di `references/00-context-routing.md`. Baca file itu bila konteks ambigu, bila ada beberapa skill terpasang yang tumpang tindih, atau bila tugasnya campuran. Jika user belum menentukan gaya visual video atau Remotion, gunakan modul domain untuk mengeksplorasi beberapa arah kreatif yang berbeda, membuat preview representatif bila tool memungkinkan, lalu memilih atau merekomendasikan arah berdasarkan tujuan proyek. Jika user meminta AI memutuskan, putuskan sendiri dengan alasan singkat; meminta user memilih lebih dulu justru melawan permintaannya.
 
 ### Langkah 3: skill terpasang yang cocok
 
@@ -167,10 +167,10 @@ Pesan yang diawali `/nama-command` dibaca sebagai pernyataan maksud, bukan workf
 | `/continue [konteks]` | Melanjutkan dari artefak yang tersedia; progres diambil dari artefak, bukan asumsi |
 | `/handoff [target]` | Ringkasan serah-terima yang bisa dilanjutkan |
 | `/caveman`, `/ultracave`, `/megacave` | Mode balasan ringkas |
-| `/ponytail [lite\|full\|ultra\|off]` | Mode kode seminimal mungkin |
+| `/ponytail [lite\|full\|ultra\|off]` | Mode kode seminimal mungkin; di paket ini untuk kode animasi |
 | `/humanize`, `/humanize62` | Humanize teks; `62` untuk bahasa Indonesia |
 
-Untuk video dan animasi, humanize, caveman, dan ponytail aktif otomatis menurut bagian 4 file itu; baca bersama modul video.
+Humanize, caveman, dan ponytail nyala sendiri dari sinyal konteks: teks animasi, permintaan ringkas, dan kode animasi (bagian 2 dan 4 file itu). Slash command hanya untuk memaksa atau mematikannya.
 
 Lima mode di tiga baris terakhir dijalankan lewat `references/16-skill-bawaan.md`.
 
