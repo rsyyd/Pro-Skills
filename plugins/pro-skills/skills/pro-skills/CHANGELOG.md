@@ -1,5 +1,14 @@
 # Changelog - Pro Skills
 
+## 2.1.0 - 2026-08-02
+
+### Ditambah
+- `vendor/`: caveman, ponytail, humanizer, dan humanizer-indonesia beserta lisensi, `SOURCES.md`, dan `SHA256SUMS`.
+- `references/16-skill-bawaan.md`: pemicu, aturan gabungan, dan batas pemakaian ponytail di kode animasi.
+
+### Berubah
+- `scripts/validate.py` ikut memeriksa keutuhan `vendor/`.
+
 ## 2.0.0 - 2026-07-19
 
 ### Dihapus
