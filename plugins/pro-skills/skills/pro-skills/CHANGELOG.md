@@ -1,5 +1,14 @@
 # Changelog - Pro Skills
 
+## 3.0.0 - 2026-09-13
+
+### Ditambah
+- `references/17-qa-visual-animasi.md`: QA visual setelah adegan dibuat atau diubah.
+- `scripts/cek-visual.py`: kandidat frame hitam atau beku dari hasil render.
+
+### Berubah
+- Klaim selesai wajib disertai hasil render atau pemeriksaan yang disebutkan.
+
 ## 2.1.0 - 2026-08-02
 
 ### Ditambah
