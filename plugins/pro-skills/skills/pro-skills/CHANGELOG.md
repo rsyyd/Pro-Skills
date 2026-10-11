@@ -1,5 +1,10 @@
 # Changelog - Pro Skills
 
+## 3.1.0 - 2026-10-11
+
+### Berubah
+- `cek-visual.py` mengecek gerak patah, frame hitam atau beku, audio, dan spesifikasi render, bukan hanya frame beku.
+
 ## 3.0.0 - 2026-09-13
 
 ### Ditambah
