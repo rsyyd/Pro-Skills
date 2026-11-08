@@ -1,5 +1,13 @@
 # Changelog - Pro Skills
 
+## 4.0.0 - 2026-11-08
+
+### Berubah
+- `SKILL.md` dipadatkan dari 187 menjadi 92 baris: tabel otomatis, tabel modul, aturan dasar, dan slash command dalam satu halaman.
+
+### Dihapus
+- Modul 15 presentasi. Paket hanya animasi dan video.
+
 ## 3.1.0 - 2026-10-11
 
 ### Berubah
