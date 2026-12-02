@@ -1,5 +1,11 @@
 # Changelog - Pro Skills
 
+## 5.0.0 - 2026-12-02
+
+### Berubah
+- QA visual jadi pemeriksaan wajib setelah setiap adegan berubah dan masuk tabel "Otomatis menurut situasi" di `SKILL.md`.
+- Nama modul 17 diseragamkan menjadi QA animasi lengkap.
+
 ## 4.0.0 - 2026-11-08
 
 ### Berubah
