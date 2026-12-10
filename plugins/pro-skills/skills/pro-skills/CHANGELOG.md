@@ -1,5 +1,11 @@
 # Changelog - Pro Skills
 
+## 5.1.0 - 2026-12-10
+
+### Ditambah
+- Modul 17: spesifikasi render, sambungan adegan, dan audio masuk alur wajib.
+- `cek-visual.py`: deteksi gerak patah dan laporan spesifikasi fps serta resolusi.
+
 ## 5.0.0 - 2026-12-02
 
 ### Berubah
