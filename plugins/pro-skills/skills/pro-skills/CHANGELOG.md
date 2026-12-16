@@ -1,5 +1,10 @@
 # Changelog - Pro Skills
 
+## 5.1.1 - 2026-12-16
+
+### Diperbaiki
+- `cek-visual.py`: benda kecil yang bergerak tidak lagi dianggap beku; deteksi beku memakai piksel yang berubah dan menyebut rentang frame.
+
 ## 5.1.0 - 2026-12-10
 
 ### Ditambah
