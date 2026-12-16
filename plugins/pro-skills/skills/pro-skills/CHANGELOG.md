@@ -1,5 +1,10 @@
 # Changelog - Pro Skills
 
+## 5.2.0 - 2026-12-16
+
+### Ditambah
+- Modul 17 bagian 15: alur dan tabel untuk memperbaiki desain yang glitch.
+
 ## 5.1.1 - 2026-12-16
 
 ### Diperbaiki
