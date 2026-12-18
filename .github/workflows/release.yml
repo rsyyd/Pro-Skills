@@ -1,6 +1,6 @@
 name: rilis
 
-# Tag mempublikasikan dirinya sendiri: bangun .skill/.zip lalu lampirkan ke rilis.
+# Tag mempublikasikan dirinya sendiri: bangun .skill/.zip/plugin-zip lalu lampirkan ke rilis.
 # Arsip "Source code" dibuat otomatis oleh GitHub dan tidak bisa diganti nama;
 # aset bernama inilah yang diunduh orang.
 
@@ -36,6 +36,9 @@ jobs:
 
       - name: Bangun aset
         run: python3 tools/package.py
+
+      - name: Periksa arsip plugin
+        run: python3 tests/check_plugin_zip.py dist/pro-skills-plugin-*.zip
 
       - name: Publikasikan
         env:

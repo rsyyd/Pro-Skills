@@ -36,9 +36,18 @@ akar marketplace (`"."`).
 
 ### claude.ai
 
+Lewat marketplace:
+
 1. Buka [claude.ai/plugins](https://claude.ai/plugins) lalu pilih **Add marketplace**.
 2. Tempel `https://github.com/rsyyd/Pro-Skills` dan konfirmasi **Synchronize**.
 3. Buka marketplace itu dan pasang **Pro Skills**.
+
+Lewat unggahan manual: unduh `pro-skills-plugin-<versi>.zip` dari
+[rilis terbaru](https://github.com/rsyyd/Pro-Skills/releases/latest), lalu pilih berkas itu di dialog
+tambah plugin. Arsip plugin punya `.claude-plugin/plugin.json`, `README.md`, dan
+`skills/pro-skills/SKILL.md` di akar arsip. Jangan unggah `pro-skills-<versi>.zip` atau `.skill` ke
+dialog itu: keduanya arsip skill saja dengan folder `pro-skills/` di akar, tanpa manifest plugin,
+sehingga validasi plugin claude.ai menolaknya.
 
 ### OpenCode, Codex, Cursor, atau folder skills
 
@@ -60,10 +69,12 @@ tidak bisa diganti namanya):
 |---|---|
 | `pro-skills-<versi>.skill` | arsip skill siap pasang, unzip ke folder skills |
 | `pro-skills-<versi>.zip` | arsip yang sama dengan nama `.zip` |
-| `pro-skills-<versi>.sha256` | checksum kedua file |
+| `pro-skills-plugin-<versi>.zip` | arsip plugin Claude untuk unggahan manual di claude.ai; `.claude-plugin/plugin.json`, `README.md`, dan `skills/pro-skills/` ada di akar arsip |
+| `pro-skills-<versi>.sha256` | checksum ketiga file |
 
-Bangun lokal dengan `python3 tools/package.py`; hasilnya di `dist/`. Saat tag di-push, workflow `release`
-membangun file yang sama, memastikan tag cocok dengan `plugin.json`, lalu mengunggahnya.
+Bangun lokal dengan `python3 tools/package.py`; hasilnya di `dist/`. Saat tag di-push, workflow `rilis`
+membangun file yang sama, memeriksa arsip plugin dengan `tests/check_plugin_zip.py`, memastikan tag cocok
+dengan `plugin.json`, lalu mengunggahnya.
 
 ## Isi paket
 
@@ -85,6 +96,8 @@ sinyalnya, lalu menyesuaikan atau melewati sisanya.
 
 ```bash
 python3 tests/check_marketplace.py
+python3 tools/package.py --out /tmp/dist
+python3 tests/check_plugin_zip.py /tmp/dist/pro-skills-plugin-*.zip
 
 cd plugins/pro-skills/skills/pro-skills
 python3 scripts/validate.py .
@@ -92,9 +105,11 @@ python3 scripts/check-links.py   # butuh jaringan
 ```
 
 `check_marketplace.py` memastikan marketplace, manifest plugin, dan folder skill sepakat soal nama,
-frontmatter skill bisa diparse, dan tautan lokal di README menuju file yang ada. `scripts/validate.py`
+frontmatter skill bisa diparse, dan tautan lokal di README menuju file yang ada.
+`check_plugin_zip.py` memastikan arsip plugin siap diterima claude.ai: manifest dan skill di akar arsip,
+tanpa folder `bin/`, isinya sama persis dengan folder plugin, dan checksumnya cocok. `scripts/validate.py`
 memeriksa panjang description, panjang SKILL.md, kesamaan versi dengan CHANGELOG, rujukan silang modul,
-tanggal tinjauan, dan nomor bagian, tanpa jaringan. CI menjalankan keduanya di setiap push.
+tanggal tinjauan, dan nomor bagian, tanpa jaringan. CI menjalankan ketiganya di setiap push.
 
 Pemeriksa render menandai kandidat pop, gerak patah, frame hitam atau beku, dan masalah audio:
 

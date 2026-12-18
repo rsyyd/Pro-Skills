@@ -1,5 +1,10 @@
 # Changelog - Pro Skills
 
+## 5.2.1 - 2026-12-18
+
+### Diperbaiki
+- Rilis kini membawa `pro-skills-plugin-<versi>.zip`: arsip folder plugin dengan `.claude-plugin/plugin.json` dan `skills/pro-skills/SKILL.md` di akar, untuk unggahan manual di claude.ai. `pro-skills-<versi>.zip` dan `.skill` tetap arsip skill saja dan ditolak dialog plugin.
+
 ## 5.2.0 - 2026-12-16
 
 ### Ditambah

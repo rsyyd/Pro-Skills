@@ -16,5 +16,6 @@ selama pekerjaan animasi; ponytail saat adegan dirancang atau kode animasi ditul
 `scripts/cek-visual.py` menandai kandidat pop, gerak patah, frame hitam atau beku, serta masalah audio pada
 hasil render.
 
-Pasang dari marketplace (`/plugin install pro-skills@pro-skills`) atau salin `skills/pro-skills/` ke folder
-skills host. Validasi dengan `python3 ../../../tests/check_marketplace.py` dari akar repo.
+Pasang dari marketplace (`/plugin install pro-skills@pro-skills`), unggah `pro-skills-plugin-<versi>.zip`
+dari halaman rilis di claude.ai, atau salin `skills/pro-skills/` ke folder skills host. Validasi dengan
+`python3 tests/check_marketplace.py` dan `python3 tests/check_plugin_zip.py` dari akar repo.

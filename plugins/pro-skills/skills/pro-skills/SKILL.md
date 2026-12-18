@@ -4,7 +4,7 @@ description: "Skill untuk membuat animasi dan video (Remotion, motion graphics, 
 compatibility: Modul referensi tidak butuh tool khusus. scripts/ dan vendor/humanizer-62/scripts/ butuh Python 3, dan akses github.com untuk check-links.py.
 metadata:
   author: rsyyd
-  version: "5.2.0"
+  version: "5.2.1"
 ---
 
 # Pro Skills
